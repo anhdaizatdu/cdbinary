@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyển đổi hệ đếm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="frame">
+
+    <!-- ========== TRANG CHÍNH ========== -->
+    <section id="home" class="page active">
+      <h1 class="title">Chuyển đổi hệ đếm</h1>
+      <p class="subtitle">Bài 4. Hệ nhị phân và dữ liệu số nguyên</p>
+      <div class="cards">
+        <button class="card" data-go="bin">
+          <span class="card-num">01</span>
+          <span class="card-text">Hệ nhị phân<br><b>→</b><br>Hệ thập phân</span>
+        </button>
+        <button class="card" data-go="dec">
+          <span class="card-num">02</span>
+          <span class="card-text">Hệ thập phân<br><b>→</b><br>Hệ nhị phân</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== NHỊ PHÂN → THẬP PHÂN ========== -->
+    <section id="bin" class="page">
+      <button class="back" data-go="home">← Trang chính</button>
+      <h1 class="title">Hệ nhị phân <span class="arrow">→</span> Hệ thập phân</h1>
+      <div class="rule">Nhân mỗi chữ số với <b>luỹ thừa của 2</b> theo vị trí
+        (ngoài cùng bên phải là <b>2<sup>0</sup></b>), rồi <b>cộng</b> các kết quả lại.</div>
+
+      <div class="toolbar">
+        <label>Số nhị phân: <input id="binInput" value="110011" maxlength="8"></label>
+        <button class="btn" id="binApply">Đổi số</button>
+        <span class="spacer"></span>
+        <button class="btn" id="binReset">Làm lại</button>
+        <button class="btn" id="binAuto">Tự chạy</button>
+        <button class="btn speed" id="binSpeed" title="Tốc độ tự chạy">Tốc độ 1x</button>
+        <button class="btn primary" id="binNext">Bước tiếp ▶</button>
+      </div>
+
+      <div class="stage">
+        <div id="binGrid" class="bin-grid"></div>
+        <div id="binResult" class="result"></div>
+      </div>
+    </section>
+
+    <!-- ========== THẬP PHÂN → NHỊ PHÂN ========== -->
+    <section id="dec" class="page">
+      <button class="back" data-go="home">← Trang chính</button>
+      <h1 class="title">Hệ thập phân <span class="arrow">→</span> Hệ nhị phân</h1>
+      <div class="rule">Chia liên tiếp cho <b>2</b> đến khi thương bằng <b>0</b>,
+        rồi viết các số dư theo thứ tự <b>từ dưới lên</b>.</div>
+
+      <div class="toolbar">
+        <label>Số thập phân: <input id="decInput" value="13" maxlength="3"></label>
+        <button class="btn" id="decApply">Đổi số</button>
+        <span class="spacer"></span>
+        <button class="btn" id="decReset">Làm lại</button>
+        <button class="btn" id="decAuto">Tự chạy</button>
+        <button class="btn speed" id="decSpeed" title="Tốc độ tự chạy">Tốc độ 1x</button>
+        <button class="btn primary" id="decNext">Bước tiếp ▶</button>
+      </div>
+
+      <div class="stage dec-stage">
+        <div class="dec-left">
+          <table class="div-table">
+            <thead><tr><th>Số bị chia</th><th>Thương</th><th>Số dư</th></tr></thead>
+            <tbody id="decBody"></tbody>
+          </table>
+          <div id="decArrow" class="up-arrow"><span class="head"></span><span class="line"></span></div>
+        </div>
+        <div id="decResult" class="result side"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <button id="btnMusic" class="music-btn" title="Bật / tắt nhạc nền (phím M)">♪</button>
+  <audio id="music" src="nen.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
